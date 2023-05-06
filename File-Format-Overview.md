@@ -1,3 +1,5 @@
+# File Header
+
 | Offset | Size  | Description                                      |
 |:------ |:----- |:------------------------------------------------ |
 | 0x0    | 8     | Magic number                                     |
