@@ -1,4 +1,5 @@
 ### Description
-This File Format is responsible for containing text messages.
+This File Format is responsible for containing message strings, which are looked up by a label string.
 
-## Structure
+## Header
+Uses the [LMS Header](idk) with the magic `MsgStdBn`.
