@@ -6,10 +6,22 @@ Uses the [LMS Header](File-Format-Overview#File-Header) with the magic `MsgStdBn
 ## Sections
 | Type   | Description                             |
 |:------ |:--------------------------------------- |
-| LBL1   | [Message labels](#LBL1-Section)          |
-| ATR1   | Attributes                              |
-| TSY1   | Style indices                           |
-| ATO1   | Unknown                                 |
-| TXT2   | Message strings                         |
+| LBL1   | [Message labels](#LBL1-Section)         |
+| ATR1   | [Attributes](#ATR1-Section)             |
+| TSY1   | [Style indices](#TSY1-Section)          |
+| ATO1   | [Unknown](#ATO1-Section)                |
+| TXT2   | [Message strings](#TXT2-Section)        |
 
 ## LBL1 Section
+
+
+## ATR1 Section
+
+
+## TSY1 Section
+
+
+## ATO1 Section
+
+
+## TXT2 Section
