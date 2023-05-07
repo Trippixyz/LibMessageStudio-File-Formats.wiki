@@ -39,4 +39,4 @@ This node is simple. It only contains one short that dictates the next flow inde
 | 0x08 | 2 | Unused |
 
 ## FEN1 Section
-This section stores the [labels](File-Format-Overview#Label-Sections) for the FLW3 section. Each label is a specific event which contains nodes.
+This section stores the [labels](File-Format-Overview#Label-Sections) for the FLW3 section. Each label is a specific event which contains nodes. It is worth noting that the `Item index` located at the end of a label points to the index of the entry node. This acts like the entry to the start of the event.
