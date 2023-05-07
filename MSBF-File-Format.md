@@ -3,8 +3,8 @@
 ## File Header
 MSBF uses the standard [LMS Header](File-Format-Overview#File-Header) with the magic `MsgFlwBn`.
 
-## FLW3 Block
-This block is responsible for holding all the [nodes](#Nodes). The header is the standard [section header](File-Format-Overview#Section). Following the header, is some information on the node entries.
+## FLW3 Section
+This Section is responsible for holding all the [nodes](#Nodes). The header is the standard [section header](File-Format-Overview#Section). Following the header, is some information on the node entries.
 
 | Offset | Size | Description |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ This block is responsible for holding all the [nodes](#Nodes). The header is the
 | 0x04 | 12 | Padding |
 
 ### Nodes
-Actions defined within the FLW3 block are done via nodes. The structure of a node is as follows:
+Actions defined within the FLW3 Section are done via nodes. The structure of a node is as follows:
 
 | Offset | Size | Description |
 | --- | --- | --- |
@@ -38,5 +38,5 @@ This node is simple. It only contains one short that dictates the next flow inde
 | 0x06 | 2 | Unused
 | 0x08 | 2 | Unused |
 
-## FEN1
-This block stores the labels for the FLW3 block. Each label is a specific event which contains nodes.
+## FEN1 Section
+This section stores the [labels](File-Format-Overview#Label-Sections) for the FLW3 section. Each label is a specific event which contains nodes.
