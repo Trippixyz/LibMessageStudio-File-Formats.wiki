@@ -64,4 +64,4 @@ def calc_hash(label, num_slots):
 |:----------- |:---------- |:-------------------------------------- |
 | 0x00        | 1          | Length of label string `n`             |
 | 0x01        | 4          | Label string (without null terminator) |
-| 0x01 + `n`  | 4          | Message index                          |
+| 0x01 + `n`  | 4          | Item index                          |
