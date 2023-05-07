@@ -8,12 +8,12 @@ This block is responsible for holding all the [nodes](#Nodes). The header is the
 
 | Offset | Size | Description |
 | --- | --- | --- |
-| 0x00 | 2| [Node](#Nodes) count |
+| 0x00 | 2| [ Node count |
 | 0x02 | 2  | Unknown count? |
 | 0x04 | 12 | Padding |
 
 ### Nodes
-Actions defined within the FLW3 block are done via nodes. Different nodes have different types. The structure of a node is as follows:
+Actions defined within the FLW3 block are done via nodes. The structure of a node is as follows:
 
 | Offset | Size | Description |
 | --- | --- | --- |
