@@ -15,9 +15,10 @@ Each File Format from LibMessageStudio uses the same header with their magic.
 ## Section
 Most Sections among all File Formats follow this structure.
 
-|: Header                                          :|||
+|| Header                                          ||
 |:------ |:----- |:------------------------------------ |
 | Offset | Size  | Description                          |
+|:------ |:----- |:------------------------------------ |
 | 0x0    | 4     | Section magic                        |
 | 0x4    | 4     | Section size ``n`` (without header)  |
 | 0x8    | 8     | Padding                              |
