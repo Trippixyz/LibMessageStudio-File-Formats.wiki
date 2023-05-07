@@ -1,4 +1,28 @@
-This File Format is responsible for containing flow charts.
+**M**essage **S**tudio **B**inary **F**lowchart is a file format responsible for containing flowcharts.
 
-## Header
-Uses the [LMS Header](File-Format-Overview#File-Header) with the magic `MsgFlwBn`.
+## File Header
+MSBF uses the standard [LMS Header](File-Format-Overview#File-Header) with the magic `MsgFlwBn`.
+
+## FLW3 Block
+This block is responsible for holding all the [nodes](#Nodes). The header is the standard [section header](File-Format-Overview#Section). Following the header, is some information on the node entries.
+
+| Offset | Size | Description |
+| --- | --- | --- |
+| 0x00 | 2| [Node](#Nodes) count |
+| 0x02 | 2  | Unknown count? |
+| 0x04 | 12 | Padding |
+
+### Nodes
+Actions defined within the FLW3 block are done via nodes. Different nodes have different types. The structure of a node is as follows:
+
+| Offset | Size | Description |
+| --- | --- | --- |
+| 0x00 | 1 | Node count|
+| 0x01 | 1|  Node subtype if node is `BRANCH` or `EVENT` else `FF`
+| 0x02 | 2 | Unknown (Padding?)
+| 0x04 | 12 | A collection of 6 shorts
+
+Each node has invisible attribute that is an index. This is not written to each node. This index is used to point to next node in event flow. Every node has one short that dictates the next flow node index.
+
+## FEN1
+This block stores the labels for the FLW3 block. Each label is a specific event which contains nodes.
