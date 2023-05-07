@@ -13,7 +13,7 @@ Uses the [LMS Header](File-Format-Overview#File-Header) with the magic `MsgStdBn
 | TXT2   | [Message strings](#TXT2-Section)        |
 
 ## LBL1 Section
-
+This section stores the [labels](https://github.com/Trippixyz/LibMessageStudio-File-Formats/wiki/File-Format-Overview#Label-Sections) for the messages.
 
 ## ATR1 Section
 
