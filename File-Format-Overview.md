@@ -13,6 +13,13 @@ Each File Format from LibMessageStudio uses the same header with their magic.
 | 0x16   | 10    | Padding                                          |
 
 ### ByteOrder Preamble
+The ByteOrder has 4 bytes reserved but can use 2 or 4 depending on the Encoding:
+
+BigEndian (UTF8 or UTF16): `0xFEFF`
+LittleEndian (UTF8 or UTF16): `0xFFFE`
+
+BigEndian (UTF32): `0x0000FEFF`
+LittleEndian (UTF32): `0xFFFE0000`
 
 ## Section
 Most Sections among all File Formats follow this structure.
