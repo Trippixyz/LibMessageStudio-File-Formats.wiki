@@ -4,7 +4,6 @@ This File Format is responsible for containing message strings, which are looked
 Uses the [LMS Header](File-Format-Overview#File-Header) with the magic `MsgStdBn`.
 
 ## Sections
-
 | Type   | Description              |
 |:------ |:------------------------ |
 | LBL1   | Message labels           |
