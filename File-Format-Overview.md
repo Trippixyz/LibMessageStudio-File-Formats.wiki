@@ -33,3 +33,35 @@ Most Sections among all File Formats follow this structure.
 | 0x08   | 8     | Padding                              |
 | Section                                             |||
 | 0x10   | ``n`` | Section Data                         |
+
+## Label Sections
+Many Sections in the File Formats are Label Sections. \
+A Label Section is divided into a Hash Table and the Labels.
+
+The following algorithm is used to calculate the hash:
+```python
+def calc_hash(label, num_slots):
+    hash = 0
+    for char in label:
+        hash = hash * 0x492 + ord(char)
+    return (hash & 0xFFFFFFFF) % num_slots
+```
+
+## Hash Table
+| Offset | Size       | Description                          |
+|:------ |:---------- |:------------------------------------ |
+| 0x00   | 4          | Number of slots                      |
+| 0x04   | 8 per slot | [Hash tabls slots](#Hash-Table-Slot) |
+
+### Hash Table Slot
+| Offset | Size       | Description                          |
+|:------ |:---------- |:------------------------------------ |
+| 0x00   | 4          | Number of labels                     |
+| 0x04   | 4          | Offset to [labels](#Label)           |
+
+## Label
+| Offset      | Size       | Description                            |
+|:----------- |:---------- |:-------------------------------------- |
+| 0x00        | 1          | Length of label string `n`             |
+| 0x01        | 4          | Label string (without null terminator) |
+| 0x01 + `n`  | 4          | Message index                          |
