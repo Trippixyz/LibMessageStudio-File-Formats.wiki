@@ -18,9 +18,9 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 | Offset | Size | Description |
 | --- | --- | --- |
 | 0x00 | 1 | Node count |
-| 0x01 | 1|  Node subtype if node is `BRANCH` or `EVENT` else `FF`
-| 0x02 | 2 | Unknown (Padding?)
-| 0x04 | 12 | A collection of 6 shorts
+| 0x01 | 1|  Node subtype |
+| 0x02 | 2 | Unknown (Padding?) |
+| 0x04 | 12 | A collection of 6 shorts |
 
 Each node has invisible attribute that is an index. This is not written to each node. This index is used to point to next node in event flow. Every node has one short that dictates the next flow node index.
 
@@ -39,4 +39,4 @@ This node is simple. It only contains one short that dictates the next flow inde
 | 0x08 | 2 | Unused |
 
 ## FEN1 Section
-This section stores the [labels](File-Format-Overview#Label-Sections) for the FLW3 section. Each label is a specific event which contains nodes. It is worth noting that the `Item index` located at the end of a label points to the index of the entry node. This acts like the entry to the start of the event.
+This section stores the [labels](File-Format-Overview#Label-Sections) for the FLW3 section. Each label is a specific event which contains nodes. It is worth noting that the UInt32 located at the end of a label points to the index of the entry node. This acts like the entry to the start of the event.
