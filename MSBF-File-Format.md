@@ -1,4 +1,4 @@
-**M**essage **S**tudio **B**inary **F**lowchart is a file format responsible for containing flowcharts.
+**M**essage **S**tudio **B**inary **F**lowchart is a file format responsible for containing flowcharts. As some of this information _might_ be game specific, certain games will be covered in different sections when enough documentation is available.
 
 ## File Header
 MSBF uses the standard [LMS Header](File-Format-Overview#File-Header) with the magic `MsgFlwBn`.
