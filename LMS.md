@@ -1,5 +1,6 @@
-# LMS Impl
-## Memory management
+# Symbols
+## LMS Impl
+### Memory management
 ```c
 void* LMSi_Malloc(size_t size);
 ```
