@@ -4,7 +4,7 @@
 ```c
 void* LMSi_Malloc(size_t size);
 ```
-Allocates memory for various LMS structs.\
+Allocates memory for various LMS structs.
 
 ```c
 void LMSi_Free(void* ptr);
