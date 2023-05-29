@@ -35,6 +35,19 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 | 0x04 | ENTRY | A node used to entry into event data, acts as a starting point |
 | 0x05 | JUMP | Unknown what this node does as of now |
 
+## Entry Node
+| Offset | Size | Description |
+| --- | --- | --- |
+| 0x00 | 2 | Unused  |
+| 0x02 | 2 | Next flow node index |
+| 0x04 | 2 | Unused   |
+| 0x06 | 2 | Unused   |
+| 0x08 | 2 | Unused   |
+
+## Event
+## Branch
+## Message
+
 ## Branch Table
 Nodes that are of type branch utilize the branch table to go to different nodes. More information is shown in the branch node section.
 
