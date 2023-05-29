@@ -1,4 +1,4 @@
-**M**essage **S**tudio **B**inary **F**lowchart is a file format responsible for containing flowcharts. As some of this information _might_ be game specific, certain games will be covered in different sections when enough documentation is available.
+**M**essage **S**tudio **B**inary **F**lowchart is a file format responsible for containing flowcharts. 
 
 ## File Header
 MSBF uses the standard [LMS Header](File-Format-Overview#File-Header) with the magic `MsgFlwBn`.
@@ -8,35 +8,39 @@ This Section is responsible for holding all the [nodes](#Nodes). The header is t
 
 | Offset | Size | Description |
 | --- | --- | --- |
-| 0x00 | 2  | Node count |
-| 0x02 | 2  | Unknown count? |
+| 0x00 | 2  | Node count `n` |
+| 0x02 | 2  | Branch table node count `c` |
 | 0x04 | 12 | Padding |
+| 0x10 | `n` * 16 | [Nodes](#Nodes)
 
-### Nodes
+After the nodes comes a branch table and a string table.
+
+## Nodes
 Actions defined within the FLW3 Section are done via nodes. The structure of a node is as follows:
 
 | Offset | Size | Description |
 | --- | --- | --- |
-| 0x00 | 1 | Node count |
-| 0x01 | 1|  Node subtype |
-| 0x02 | 2 | Unknown (Padding?) |
-| 0x04 | 12 | A collection of 6 shorts |
+| 0x00 | 1 | Node type |
+| 0x01 | 1|  Parameter type |
+| 0x02 | 2 | Reserved |
+| 0x04 | 2 | Parameter value |
+| 0x06 | 10 | Collection of 5 shorts |
 
-Each node has invisible attribute that is an index. This is not written to each node. This index is used to point to next node in event flow. Every node has one short that dictates the next flow node index.
+### Node Types
+| Value | Name | Description |
+| --- | --- | --- |
+| 0x01 | MESSAGE | A node used to prompt a message from a msbt.|
+| 0x02 | BRANCH |  A node used to branch into different nodes via the branch table depending on a condition |
+| 0x03 | EVENT | A node used to prompt an action on-screen |
+| 0x04 | ENTRY | A node used to entry into event data, acts as a starting point |
+| 0x05 | JUMP | Unknown what this node does as of now |
 
-### Node types
-The type of node dictate the action that will be preformed. Each node type contains different shorts that determine different arguments passed into the node. These can be game specific. 
+## Branch Table
+Nodes that are of type branch utilize the branch table to go to different nodes. More information is shown in the branch node section.
 
-#### Entry Node 
-This node is simple. It only contains one short that dictates the next flow index. This node type is strictly used with FEN1 labels. Each label contains an entry node.
 | Offset | Size | Description |
 | --- | --- | --- |
-| 0x00 | 2 | Unused |
-| 0x02 | 2 | Unused |
-| 0x04 | 2 | Next node index |
-| 0x04 | 2 | Unused| 
-| 0x06 | 2 | Unused
-| 0x08 | 2 | Unused |
+| 0x00 | `c` * 2 | List of node id shorts |
 
 ## FEN1 Section
 This section stores the [labels](File-Format-Overview#Label-Sections) for the FLW3 section. Each label is a specific event which contains nodes. It is worth noting that the UInt32 located at the end of a label points to the index of the entry node. This acts like the entry to the start of the event.
