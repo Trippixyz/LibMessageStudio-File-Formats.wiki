@@ -35,7 +35,7 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 | 0x04 | ENTRY | A node used to entry into event data, acts as a starting point |
 | 0x05 | JUMP/UNK? | Unknown what this node does as of now |
 
-## Entry Node
+### Entry Node
 | Offset | Size | Description |
 | --- | --- | --- |
 | 0x00 | 2 | Unused  |
@@ -46,7 +46,7 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 
 ## Event Node
 
-## Branch Node 
+### Branch Node 
 | Offset | Size | Description |
 | --- | --- | --- |
 | 0x00 | 2 | Unused  |
@@ -55,7 +55,7 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 | 0x06 | 2 | Branch table node count |
 | 0x08 | 2 | Starting index into the branch table |
 
-## Message Node
+### Message Node
 | Offset | Size | Description |
 | --- | --- | --- |
 | 0x00 | 2 | Unused  |
