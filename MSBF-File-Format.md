@@ -9,11 +9,19 @@ This Section is responsible for holding all the [nodes](#Nodes). The header is t
 | Offset | Size | Description |
 | --- | --- | --- |
 | 0x00 | 2  | Node count `n` |
-| 0x02 | 2  | Branch table node count `c` |
+| 0x02 | 2  | Branch table node count `c` (See [branch table](#branch-table)) |
 | 0x04 | 12 | Padding |
 | 0x10 | `n` * 16 | [Nodes](#Nodes)
 
-After the nodes comes a branch table and a string table.
+After the nodes comes a branch table and an [action table](#action-table).
+
+## Branch Table
+Nodes that are type branch utilize the branch table to go to different nodes. More information on how this is utilized is in the branch node section.
+
+| Offset | Size | Description |
+| --- | --- | --- |
+| 0x00 | `c` * 2 | List of node id shorts |
+
 
 ## Nodes
 Actions defined within the FLW3 Section are done via nodes. The structure of a node is as follows:
@@ -29,11 +37,11 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 ### Node Types
 | Value | Name | Description |
 | --- | --- | --- |
-| 0x01 | MESSAGE | A node used to prompt a message from a msbt.|
-| 0x02 | BRANCH |  A node used to branch into different nodes via the branch table depending on a condition |
-| 0x03 | EVENT | A node used to prompt an action on-screen |
+| 0x01 | MESSAGE | A node used to prompt a message from a msbt. Labels are not utilized. |
+| 0x02 | BRANCH |  A node used to branch into different nodes via the branch table. |
+| 0x03 | EVENT | A node used to prompt an action or event | 
 | 0x04 | ENTRY | A node used to entry into event data, acts as a starting point |
-| 0x05 | JUMP | Unknown what this node does as of now |
+| 0x05 | JUMP/UNK? | Unknown what this node does as of now |
 
 ## Entry Node
 | Offset | Size | Description |
@@ -44,16 +52,30 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 | 0x06 | 2 | Unused   |
 | 0x08 | 2 | Unused   |
 
-## Event
-## Branch
-## Message
+## Event Node
 
-## Branch Table
-Nodes that are of type branch utilize the branch table to go to different nodes. More information is shown in the branch node section.
-
+## Branch Node 
 | Offset | Size | Description |
 | --- | --- | --- |
-| 0x00 | `c` * 2 | List of node id shorts |
+| 0x00 | 2 | Unused  |
+| 0x02 | 2 | Next flow node index |
+| 0x04 | 2 | Unk |
+| 0x06 | 2 | Branch table node count |
+| 0x08 | 2 | Starting index into the branch table |
+
+## Message Node
+| 0x00 | 2 | Unused  |
+| 0x02 | 2 | Next flow node index |
+| 0x04 | 2 | Unk (Seems to be set as a constant value a lot of the time) |
+| 0x06 | 2 | MSBT Message Index|
+| 0x08 | 2 | Unused |
+
+The short at `0x06` is the same value as the message index short at the end of the corresponding message's msbt label.
+
+## Action Table 
+Nodes who's `ParameterType` is 5 utilize this action table. The action table a list of null-terminated string with no specified length for the chunk. All nodes reference a string via their `Parameter value` short as an offset to the action. 
+
+As far as it is known, the string's located are game specific actions, likely an animation name or some sort of script action where it is used by a string that is parsed at runtime.
 
 ## FEN1 Section
 This section stores the [labels](File-Format-Overview#Label-Sections) for the FLW3 section. Each label is a specific event which contains nodes. It is worth noting that the UInt32 located at the end of a label points to the index of the entry node. This acts like the entry to the start of the event.
