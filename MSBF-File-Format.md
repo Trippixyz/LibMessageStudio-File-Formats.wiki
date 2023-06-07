@@ -13,15 +13,7 @@ This Section is responsible for holding all the [nodes](#Nodes). The header is t
 | 0x04 | 12 | Padding |
 | 0x10 | `n` * 16 | [Nodes](#Nodes)
 
-After the nodes comes a branch table and an [action table](#action-table).
-
-## Branch Table
-Nodes that are type branch utilize the branch table to go to different nodes. More information on how this is utilized is in the branch node section.
-
-| Offset | Size | Description |
-| --- | --- | --- |
-| 0x00 | `c` * 2 | List of node id shorts |
-
+After the nodes comes a [branch table](#branch-table) and an [action table](#action-table).
 
 ## Nodes
 Actions defined within the FLW3 Section are done via nodes. The structure of a node is as follows:
@@ -73,6 +65,13 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 | 0x08 | 2 | Unused |
 
 The short at `0x06` is the same value as the message index short at the end of the corresponding message's msbt label.
+
+## Branch Table
+Nodes that are type branch utilize the branch table to go to different nodes. More information on how this is utilized is in the branch node section.
+
+| Offset | Size | Description |
+| --- | --- | --- |
+| 0x00 | `c` * 2 | List of node id shorts |
 
 ## Action Table 
 Nodes who's `ParameterType` is 5 utilize this action table. The action table a list of null-terminated string with no specified length for the chunk. All nodes reference a string via their `Parameter value` short as an offset to the action. 
