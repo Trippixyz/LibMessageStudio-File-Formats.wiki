@@ -64,6 +64,8 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 | 0x08 | 2 | Starting index into the branch table |
 
 ## Message Node
+| Offset | Size | Description |
+| --- | --- | --- |
 | 0x00 | 2 | Unused  |
 | 0x02 | 2 | Next flow node index |
 | 0x04 | 2 | Unk (Seems to be set as a constant value a lot of the time) |
