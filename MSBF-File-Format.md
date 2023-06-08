@@ -44,7 +44,7 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 | 0x06 | 2 | Unused   |
 | 0x08 | 2 | Unused   |
 
-## Event Node
+### Event Node
 
 ### Branch Node 
 | Offset | Size | Description |
