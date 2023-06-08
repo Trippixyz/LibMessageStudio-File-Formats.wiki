@@ -8,12 +8,12 @@ This Section is responsible for holding all the [nodes](#Nodes). The header is t
 
 | Offset | Size | Description |
 | --- | --- | --- |
-| 0x00 | 2  | Node count `n` |
-| 0x02 | 2  | Branch table node count `c` (See [branch table](#branch-table)) |
+| 0x00 | 2  | Node count |
+| 0x02 | 2  | Branch table node count  (See [branch table](#branch-table)) |
 | 0x04 | 12 | Padding |
-| 0x10 | `n` * 16 | [Nodes](#Nodes)
-
-After the nodes comes a [branch table](#branch-table) and an [action table](#action-table).
+| 0x10 |  | [Nodes](#Nodes)
+|      |   | Branch ID Table
+|      |         | Action Table
 
 ## Nodes
 Actions defined within the FLW3 Section are done via nodes. The structure of a node is as follows:
