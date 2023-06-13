@@ -43,7 +43,7 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 | 0x02 | Unknown | 
 | 0x03 | Unknown |
 | 0x04 | Unknown |
-| 0x05 | Offset to a null-terminated string action in the [action table](action-table) |
+| 0x05 | Offset to a null-terminated string action in the [action table](#action-table) |
 | 0x06 | Unknown |
 
 ### Entry Node
