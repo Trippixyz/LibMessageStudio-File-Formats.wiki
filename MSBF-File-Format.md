@@ -35,6 +35,17 @@ Actions defined within the FLW3 Section are done via nodes. The structure of a n
 | 0x04 | ENTRY | A node used to entry into event data, acts as a starting point |
 | 0x05 | JUMP/UNK? | Unknown what this node does as of now |
 
+### Parameter Types
+| Value | Description |
+| --- | --- |
+| 0x00 | Unknown |
+| 0x01 | Unknown |
+| 0x02 | Unknown | 
+| 0x03 | Unknown |
+| 0x04 | Unknown |
+| 0x05 | Offset to a null-terminated string action in the [action table](action-table) |
+| 0x06 | Unknown |
+
 ### Entry Node
 | Offset | Size | Description |
 | --- | --- | --- |
