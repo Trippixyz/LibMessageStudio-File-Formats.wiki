@@ -82,7 +82,7 @@ Nodes that are type branch utilize the branch table to go to different nodes. Mo
 
 | Offset | Size | Description |
 | --- | --- | --- |
-| 0x00 | `c` * 2 | List of node id shorts |
+| 0x00 |    | List of node id shorts |
 
 ## Action Table 
 The action table a list of null-terminated string with no specified length for the chunk. 
