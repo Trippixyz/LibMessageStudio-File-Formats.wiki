@@ -85,9 +85,9 @@ Nodes that are type branch utilize the branch table to go to different nodes. Mo
 | 0x00 | `c` * 2 | List of node id shorts |
 
 ## Action Table 
-Nodes who's `ParameterType` is 5 utilize this action table. The action table a list of null-terminated string with no specified length for the chunk. All nodes reference a string via their `Parameter value` short as an offset to the action. 
+The action table a list of null-terminated string with no specified length for the chunk. 
 
-As far as it is known, the string's located are game specific actions, likely an animation name or some sort of script action where it is used by a string that is parsed at runtime.
+As far as it is known, the string's located are game specific actions, likely an animation name or some sort of script action where it is used by a string.
 
 ## FEN1 Section
 This section stores the [labels](File-Format-Overview#Label-Sections) for the FLW3 section. Each label is a specific event which contains nodes. It is worth noting that the UInt32 located at the end of a label points to the index of the entry node. This acts like the entry to the start of the event.
